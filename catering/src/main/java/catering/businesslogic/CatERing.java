@@ -1,0 +1,165 @@
+package catering.businesslogic;
+
+import java.time.LocalDate;
+
+import catering.businesslogic.candidate.Candidate;
+import catering.businesslogic.candidate.CandidateManager;
+import catering.businesslogic.event.EventManager;
+import catering.businesslogic.holiday.HolidayManager;
+import catering.businesslogic.kitchen.KitchenTaskManager;
+import catering.businesslogic.menu.MenuManager;
+import catering.businesslogic.recipe.RecipeManager;
+import catering.businesslogic.shift.ShiftManager;
+import catering.businesslogic.staff.StaffManager;
+import catering.businesslogic.user.UserManager;
+import catering.persistence.CandidatePersistence;
+import catering.persistence.HolidayPersistence;
+import catering.persistence.KitchenTaskPersistence;
+import catering.persistence.MenuPersistence;
+import catering.persistence.StaffPersistence;
+
+public class CatERing {
+    private static CatERing singleInstance;
+
+    public static CatERing getInstance() {
+        if (singleInstance == null) {
+            singleInstance = new CatERing();
+        }
+        return singleInstance;
+    }
+
+    private MenuManager menuMgr;
+    private RecipeManager recipeMgr;
+    private UserManager userMgr;
+    private EventManager eventMgr;
+    private KitchenTaskManager kitchenTaskMgr;
+    private ShiftManager shiftMgr;
+    private StaffManager staffMgr;
+    private HolidayManager holidayMgr;
+    private CandidateManager candidateMgr;
+
+    private MenuPersistence menuPersistence;
+    private KitchenTaskPersistence kitchenTaskPersistence;
+    private StaffPersistence staffPersistence;
+    private HolidayPersistence holidayPersistence;
+    private CandidatePersistence candidatePersistence;
+
+    private CatERing() {
+        menuMgr = new MenuManager();
+        recipeMgr = new RecipeManager();
+        userMgr = new UserManager();
+        eventMgr = new EventManager();
+        kitchenTaskMgr = new KitchenTaskManager();
+        shiftMgr = new ShiftManager(); // Add this line to initialize ShiftManager
+        candidateMgr = new CandidateManager();
+        staffMgr = new StaffManager();
+        holidayMgr = new HolidayManager();
+
+        menuPersistence = new MenuPersistence();
+        kitchenTaskPersistence = new KitchenTaskPersistence();
+        candidatePersistence = new CandidatePersistence();
+        staffPersistence = new StaffPersistence();
+        holidayPersistence = new HolidayPersistence();
+
+        menuMgr.addEventReceiver(menuPersistence);
+        kitchenTaskMgr.addEventReceiver(kitchenTaskPersistence);
+        candidateMgr.addEventReceiver(candidatePersistence);
+        staffMgr.addEventReceiver(staffPersistence);
+        holidayMgr.addEventReceiver(holidayPersistence);
+    }
+
+    public static void main(String[] args) {
+        // Get the singleton instance which initializes all managers
+        CatERing app = CatERing.getInstance();
+
+        System.out.println("CatERing application initialized successfully.");
+
+        // Log which managers are available
+        System.out.println("Available managers:");
+        System.out.println("- Menu Manager: " + (app.getMenuManager() != null ? "OK" : "NOT AVAILABLE"));
+        System.out.println("- Recipe Manager: " + (app.getRecipeManager() != null ? "OK" : "NOT AVAILABLE"));
+        System.out.println("- User Manager: " + (app.getUserManager() != null ? "OK" : "NOT AVAILABLE"));
+        System.out.println("- Event Manager: " + (app.getEventManager() != null ? "OK" : "NOT AVAILABLE"));
+        System.out.println("- Kitchen Task Manager: " + (app.getKitchenTaskManager() != null ? "OK" : "NOT AVAILABLE"));
+        System.out.println("- Shift Manager: " + (app.getShiftManager() != null ? "OK" : "NOT AVAILABLE"));
+        System.out.println("- Candidate Manager: " + (app.getCandidateManager() != null ? "OK" : "NOT AVAILABLE"));
+        System.out.println("- Staff Manager: " + (app.getStaffManager() != null ? "OK" : "NOT AVAILABLE"));
+        System.out.println("- Holiday Manager: " + (app.getHolidayManager() != null ? "OK" : "NOT AVAILABLE"));
+    }
+
+    public KitchenTaskManager getKitchenTaskManager() {
+        return kitchenTaskMgr; // Return the field that was properly initialized
+    }
+
+    public ShiftManager getShiftManager() {
+        return shiftMgr;
+    }
+
+    public void setShiftManager(ShiftManager shiftMgr) {
+        this.shiftMgr = shiftMgr;
+    }
+
+    public MenuManager getMenuManager() {
+        return menuMgr;
+    }
+
+    public void setMenuManager(MenuManager menuMgr) {
+        this.menuMgr = menuMgr;
+    }
+
+    public RecipeManager getRecipeManager() {
+        return recipeMgr;
+    }
+
+    public void setRecipeManager(RecipeManager recipeMgr) {
+        this.recipeMgr = recipeMgr;
+    }
+
+    public UserManager getUserManager() {
+        return userMgr;
+    }
+
+    public void setUserManager(UserManager userMgr) {
+        this.userMgr = userMgr;
+    }
+
+    public EventManager getEventManager() {
+        return eventMgr;
+    }
+
+    public void setEventManager(EventManager eventMgr) {
+        this.eventMgr = eventMgr;
+    }
+
+    public void setKitchenTaskManager(KitchenTaskManager kitchenTaskMgr) {
+        this.kitchenTaskMgr = kitchenTaskMgr;
+    }
+
+    public CandidateManager getCandidateManager(){
+        return candidateMgr;
+    }
+
+    public void setCandidateManager(CandidateManager candidateMgr) {
+        this.candidateMgr = candidateMgr;
+    }
+
+    public StaffManager getStaffManager() {
+        return staffMgr;
+    }
+
+    public void setStaffManager(StaffManager staffMgr) {
+        this.staffMgr = staffMgr;
+    }
+
+    public HolidayManager getHolidayManager() {
+        return holidayMgr;
+    }
+
+    public void setHolidayManager(HolidayManager holidayMgr) {
+        this.holidayMgr = holidayMgr;
+    }
+
+    public LocalDate getCurrentDate() {
+        return LocalDate.now();
+    }
+}
